@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  나트랑 가족여행 앱 — index.html (앱 뼈대)
+  ============================================================
+  ■ 휴대폰 전용 앱(PWA). 폰 브라우저로 열고 "홈 화면에 추가"하면 앱처럼 실행됩니다.
+  ■ 파일 역할
+    index.html            : 화면 뼈대 (이 파일) — 거의 고칠 일 없음
+    css/app.css           : 디자인
+    js/data.js            : ★ 여행 내용 (일정·장소·비용·준비물) — 주로 이 파일을 수정
+    js/app.js             : 화면 그리기·동작
+    sw.js                 : 오프라인 캐시 (해외에서 인터넷이 끊겨도 열리게)
+  ■ 화면(탭) 5개: home / timetable / places / expenses / packing
+-->
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f3d47">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="나트랑">
+  <link rel="apple-touch-icon" href="images/icon-180.png">
+  <link rel="icon" href="images/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <title>나트랑 가족여행</title>
+  <!-- 글씨체 (처음 한 번 인터넷으로 받으면 오프라인에서도 쓰도록 sw.js 가 저장) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500&family=IBM+Plex+Sans+KR:wght@300&family=Cormorant+Garamond:ital,wght@0,500;1,400&family=Jost:wght@300&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div id="app">
+    <!-- 배경 사진 (모든 화면 공통) -->
+    <div class="bg-blur"></div>
+    <div class="bg-photo"></div>
+    <div class="bg-shade"></div>
+    <div class="brand">NHA TRANG</div>
+
+    <!-- 화면 5개: app.js 가 내용을 채움 -->
+    <main>
+      <section class="view" id="view-home"></section>
+      <section class="view" id="view-timetable"></section>
+      <section class="view" id="view-places"></section>
+      <section class="view" id="view-expenses"></section>
+      <section class="view" id="view-packing"></section>
+    </main>
+
+    <!-- 아래 메뉴 -->
+    <nav class="tabbar" id="tabbar">
+      <button type="button" data-tab="home">홈</button>
+      <button type="button" data-tab="timetable">일정</button>
+      <button type="button" data-tab="places">장소</button>
+      <button type="button" data-tab="expenses">비용</button>
+      <button type="button" data-tab="packing">준비물</button>
+    </nav>
+
+    <!-- 전체 화면 덮개 (기사님께 보여주기) / 아래에서 올라오는 창 (준비물 추가 등) -->
+    <div id="overlay"></div>
+    <div id="sheet-dim"></div>
+    <div id="sheet"></div>
+    <div id="toast"></div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
