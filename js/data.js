@@ -189,21 +189,23 @@ const PACK_ITEMS = [
   { id: "p-battery", t: "보조배터리", g: "전자기기", note: "기내 반입 (위탁 불가)" },
   { id: "p-esim", t: "eSIM 설치 완료", g: "전자기기", note: "출발 전 와이파이에서" },
   { id: "p-clothes", t: "반팔 · 얇은 긴팔 겉옷", g: "의류" },
-  { id: "p-swim", t: "수영복 · 래시가드 · 물놀이 신발", g: "의류" },
+  { id: "p-swim", t: "수영복 · 래시가드 · 수모", g: "의류" },
   { id: "p-temple", t: "사원 · 성당용 긴 옷", g: "의류", note: "어깨 · 무릎 가림" },
   { id: "p-shoes", t: "샌들 + 편한 운동화", g: "의류" },
   { id: "p-sleep", t: "잠옷 · 속옷 · 양말", g: "의류" },
   { id: "p-flightwear", t: "비행기용 가벼운 겉옷", g: "의류", note: "기내 · 새벽 도착" },
   { id: "p-ramen", t: "컵라면", g: "음식", note: "리조트 간식용" },
-  { id: "p-wipes", t: "물티슈", g: "음식" },
+  { id: "p-wipes", t: "물티슈", g: "잡화" },
   { id: "p-sunscreen", t: "선크림", g: "잡화" },
   { id: "p-hat", t: "모자", g: "잡화" },
   { id: "p-sunglass", t: "선글라스", g: "잡화" },
   { id: "p-umbrella", t: "우산 · 우비", g: "잡화" },
-  { id: "p-medicine", t: "상비약", g: "잡화", note: "아이 · 부모님 것 따로" },
-  { id: "p-tube", t: "튜브 · 구명조끼 · 물놀이용품", g: "잡화" },
-  { id: "p-stroller", t: "새봄 유모차 · 아기띠", g: "잡화" },
-  { id: "p-luggage", t: "수하물 무게 확인", g: "기타", note: "귀국편 항공사마다 다름" }
+  { id: "p-medicine", t: "상비약", g: "잡화", note: "소화제 · 지사제 · 해열제 · 밴드" },
+  { id: "p-mosquito", t: "모기기피제 · 벌레물림 약", g: "잡화" },
+  { id: "p-tube", t: "튜브 · 물놀이용품", g: "잡화" },
+  { id: "p-toiletry", t: "세면도구", g: "잡화", note: "리조트 기본 제공 외 개인 것" },
+  { id: "p-ziplock", t: "지퍼백 · 비닐봉지", g: "잡화" },
+  { id: "p-foldbag", t: "접이식 간이 가방", g: "기타", note: "귀국 짐 늘어날 때" }
 ];
 /* 준비물 이름으로 묶음을 미리 골라주는 단어 목록 (반자동) */
 const GROUP_HINTS = {
