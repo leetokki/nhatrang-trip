@@ -3,7 +3,7 @@
    한 번 열어두면 해외에서 인터넷이 끊겨도 앱이 열립니다.
    ★ 파일을 수정해서 다시 배포할 때는 아래 VERSION 숫자를 올려주세요.
    ========================================================== */
-const VERSION = "v4";
+const VERSION = "v5";
 const CACHE = "nhatrang-" + VERSION;
 const FONT_CACHE = "nhatrang-fonts";   // 글씨체는 버전과 상관없이 계속 보관
 const FILES = [
@@ -32,7 +32,7 @@ self.addEventListener("fetch", e => {
   if (!url.startsWith(self.location.origin)) return;
   // 앱 파일: 인터넷 먼저 시도 → 실패하면 저장된 것 (항상 최신 일정을 보도록)
   e.respondWith(
-    fetch(e.request)
+    fetch(e.request, { cache: "no-cache" })   // 브라우저에 남은 옛 파일 말고 서버의 새 파일 확인
       .then(res => { const copy = res.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); return res; })
       .catch(() => caches.match(e.request, { ignoreSearch: true }).then(r => r || caches.match("./index.html")))
   );

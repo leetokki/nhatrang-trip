@@ -22,6 +22,29 @@ const state = Object.assign({
 }, load());
 state.pack = Object.assign({ done: {}, bag: {}, group: {}, name: {}, custom: [], hide: [], bags: [] }, state.pack);
 
+// 폰에서 직접 추가한 항목이 기본 목록과 이름이 같으면 기본 항목으로 합칩니다.
+// (예: 예전에 기본 "여권"을 빼고 직접 "여권"을 다시 넣었으면 → 기본 자리(맨 위)로 돌아감, 체크·가방은 그대로)
+(function mergeDuplicates() {
+  const P = state.pack;
+  const norm = t => String(t).replace(/[\s·]/g, "").replace(/\d+개$/, "");
+  P.custom = P.custom.filter(c => {
+    const b = PACK_ITEMS.find(x => norm(P.name[x.id] || x.t) === norm(c.t));
+    if (!b) return true;
+    P.hide = P.hide.filter(h => h !== b.id);
+    if (P.done[c.id]) P.done[b.id] = true;
+    if (P.bag[c.id] && !P.bag[b.id]) P.bag[b.id] = P.bag[c.id];
+    delete P.done[c.id]; delete P.bag[c.id];
+    return false;
+  });
+  // 기본 목록에서 뺀 유모차가 직접 추가 항목으로 남아 있으면 한 번만 지움
+  if (!P.cleanV5) {
+    P.custom.filter(c => c.t.includes("유모차")).forEach(c => { delete P.done[c.id]; delete P.bag[c.id]; });
+    P.custom = P.custom.filter(c => !c.t.includes("유모차"));
+    P.cleanV5 = true;
+  }
+  save();
+})();
+
 function load() { try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch (e) { return {}; } }
 function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) { /* 저장 못 해도 앱은 동작 */ } }
 
