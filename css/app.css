@@ -91,14 +91,14 @@ main { position: absolute; inset: 0; }
 .eyebrow { font-family: var(--serif); font-size: 13px; letter-spacing: 4px; color: var(--brass-ink); }
 
 /* ---------- 홈 ---------- */
-.home-head { position: absolute; left: 24px; right: 24px; top: 173px; text-align: center; color: #fff; }
+.home-head { position: absolute; left: 24px; right: 24px; top: 140px; text-align: center; color: #fff; }
 .home-date { font-family: var(--title); font-weight: 300; font-size: 12px; letter-spacing: 4px; color: rgba(255,255,255,.88); }
 .home-title { margin: 10px 0 0; font-family: var(--title); font-weight: 300; font-size: 34px; letter-spacing: 6px; line-height: 1.2; }
 .home-orn { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 22px; }
 .home-orn span { width: 28px; height: 1px; background: rgba(255,255,255,.7); }
 .home-orn i { width: 5px; height: 5px; transform: rotate(45deg); border: 1px solid var(--gold); }
 .home-names { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; margin-top: 18px; font-size: 13px; letter-spacing: 1px; color: rgba(255,255,255,.95); }
-.home-card { top: 388px; bottom: auto; max-height: calc(100% - 388px - var(--tab-h) - 20px); padding: 22px 20px 4px; }
+.home-card { top: 343px; bottom: auto; max-height: calc(100% - 343px - var(--tab-h) - 20px); padding: 22px 20px 4px; border-radius: 20px; }
 .home-card .eyebrow { text-align: center; padding-bottom: 8px; }
 .home-card .scroll::after { height: 8px; }
 .day-row {
@@ -194,7 +194,11 @@ main { position: absolute; inset: 0; }
 .ex-sum .lbl { font-size: 12px; color: var(--sub); }
 .num { font-family: var(--serif); font-weight: 500; }
 .won { font-size: 11.5px; color: var(--sub); margin-left: 2px; }
-.ex-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+.ex-group { display: flex; justify-content: space-between; align-items: baseline; padding: 16px 0 2px; }
+.ex-group span { font-size: 13px; font-weight: 500; letter-spacing: 1px; color: var(--brass-ink); }
+.ex-group b { font-family: var(--serif); font-size: 15px; font-weight: 500; color: var(--brass-ink); }
+.ex-group em { font-family: "Noto Sans KR", sans-serif; font-style: normal; font-size: 11px; margin-left: 2px; }
+.ex-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line); }
 .ex-row .t { font-size: 14.5px; font-weight: 500; letter-spacing: -0.2px; }
 .ex-row .s { font-size: 12px; color: var(--sub); margin-top: 2px; }
 .ex-later { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px dashed rgba(16,48,47,.12); font-size: 13px; color: var(--sub); }
@@ -223,6 +227,8 @@ main { position: absolute; inset: 0; }
 .pk-bar { height: 3px; border-radius: 2px; background: rgba(255,255,255,.25); margin-top: 10px; overflow: hidden; }
 .pk-bar i { display: block; height: 100%; background: var(--gold); transition: width .4s ease; }
 .pk-card { top: 232px; padding: 6px 20px 0; }
+/* 체크 원이 커질 때 왼쪽이 잘리지 않도록 스크롤 영역에 여백 */
+.pk-card .scroll { margin: 0 -10px; padding: 0 10px; }
 .pk-group { display: flex; justify-content: space-between; align-items: baseline; padding: 16px 0 4px; }
 .pk-group span { font-size: 13px; font-weight: 500; letter-spacing: 1px; color: var(--brass-ink); }
 .pk-group b { font-family: var(--serif); font-size: 14px; font-weight: 500; color: var(--brass-ink); }

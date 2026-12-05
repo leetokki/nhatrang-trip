@@ -18,9 +18,9 @@ const state = Object.assign({
   placeCat: "식당",
   rate: DEFAULT_RATE,        // 1,000동 = ?원
   dong: "500000",            // 계산기에 마지막으로 넣은 동 금액
-  pack: { done: {}, bag: {}, group: {}, custom: [], hide: [], bags: [] }
+  pack: { done: {}, bag: {}, group: {}, name: {}, custom: [], hide: [], bags: [] }
 }, load());
-state.pack = Object.assign({ done: {}, bag: {}, group: {}, custom: [], hide: [], bags: [] }, state.pack);
+state.pack = Object.assign({ done: {}, bag: {}, group: {}, name: {}, custom: [], hide: [], bags: [] }, state.pack);
 
 function load() { try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch (e) { return {}; } }
 function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) { /* 저장 못 해도 앱은 동작 */ } }
@@ -161,7 +161,7 @@ function hideDriver() {
    ========================================================== */
 function renderExpenses() {
   const total = COSTS.reduce((a, c) => a + c.amount, 0);
-  const extra = COSTS.filter(c => c.type !== "항공" && c.type !== "숙박").reduce((a, c) => a + c.amount, 0);
+  const extra = COSTS.filter(c => c.cat !== "항공" && c.cat !== "숙소").reduce((a, c) => a + c.amount, 0);
   $("#view-expenses").innerHTML = `
     <h2 class="page-title">EXPENSES</h2>
     <div class="card ex-card">
@@ -170,11 +170,16 @@ function renderExpenses() {
         <div style="text-align:right;padding-bottom:6px"><div class="lbl">숙박 · 항공 제외</div><span class="num" style="font-size:19px">${won(extra)}</span><span class="won">원</span></div>
       </div>
       <div class="scroll">
-        ${COSTS.map(c => `
+        ${COST_GROUPS.map(g => {
+          const list = COSTS.filter(c => c.cat === g);
+          if (!list.length) return "";
+          return `<div class="ex-group"><span>${esc(g)}</span><b>${won(list.reduce((a, c) => a + c.amount, 0))}<em>원</em></b></div>
+          ${list.map(c => `
           <div class="ex-row">
             <div><div class="t">${esc(c.t)}</div><div class="s">${esc(c.s)}</div></div>
             <div style="white-space:nowrap"><span class="num" style="font-size:19px">${won(c.amount)}</span><span class="won">원</span></div>
-          </div>`).join("")}
+          </div>`).join("")}`;
+        }).join("")}
         ${COSTS_LATER.length ? `<div class="eyebrow" style="margin:18px 0 2px;letter-spacing:3px">COMING UP</div>
           ${COSTS_LATER.map(t => `<div class="ex-later"><span>${esc(t)}</span><em>정해지면 추가</em></div>`).join("")}` : ""}
       </div>
@@ -213,7 +218,7 @@ function renderExpenses() {
 // 기본 목록 + 직접 추가한 목록 (숨긴 항목 제외)
 function packItems() {
   const P = state.pack;
-  const base = PACK_ITEMS.filter(i => !P.hide.includes(i.id)).map(i => ({ ...i, g: P.group[i.id] || i.g }));
+  const base = PACK_ITEMS.filter(i => !P.hide.includes(i.id)).map(i => ({ ...i, t: P.name[i.id] || i.t, g: P.group[i.id] || i.g }));
   return base.concat(P.custom);
 }
 const allBags = () => DEFAULT_BAGS.concat(state.pack.bags);
@@ -290,7 +295,7 @@ function openItemSheet(id) {
     openSheet(`
       <div class="sh-top"><span>${item ? "EDIT ITEM" : "ADD ITEM"}</span><button type="button" class="btn-x" data-close aria-label="닫기">${ICON.x}</button></div>
       <div class="sh-lbl">준비물</div>
-      <input class="sh-input" id="shName" type="text" value="${esc(name)}" placeholder="예: 컵라면" ${item && !isCustom ? "readonly" : ""}>
+      <input class="sh-input" id="shName" type="text" value="${esc(name)}" placeholder="예: 컵라면">
       <div class="sh-lbl">묶음 ${!item ? "<em>· 이름을 보고 골라둘게요</em>" : ""}</div>
       <div class="sh-chips" id="shGroup">${PACK_GROUPS.map(g => `<button type="button" class="sh-chip ${g === group ? "on" : ""}" data-v="${esc(g)}">${esc(g)}</button>`).join("")}</div>
       <div class="sh-lbl">넣은 곳</div>
@@ -325,7 +330,11 @@ function openItemSheet(id) {
       let target = item;
       if (!item) { target = { id: "c-" + Date.now().toString(36), t: name, g: group }; P.custom.push(target); }
       else if (isCustom) { Object.assign(P.custom.find(c => c.id === item.id), { t: name, g: group }); }
-      else { P.group[item.id] = group; }
+      else {
+        P.group[item.id] = group;
+        const orig = PACK_ITEMS.find(b => b.id === item.id).t;   // 기본 항목은 원래 이름과 다를 때만 저장
+        if (name !== orig) P.name[item.id] = name; else delete P.name[item.id];
+      }
       if (bag) P.bag[target.id] = bag; else delete P.bag[target.id];
       save(); closeSheet(); renderPacking();
     });
@@ -343,7 +352,7 @@ function packPayload() {
   const P = state.pack;
   return { v: 1, custom: P.custom.map(c => ({ t: c.t, g: c.g, b: P.bag[c.id] || "" })),
            bag: Object.fromEntries(Object.entries(P.bag).filter(([k]) => !k.startsWith("c-"))),
-           group: P.group, hide: P.hide, bags: P.bags };
+           group: P.group, name: P.name, hide: P.hide, bags: P.bags };
 }
 const toB64 = s => btoa(unescape(encodeURIComponent(s))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 const fromB64 = s => decodeURIComponent(escape(atob(s.replace(/-/g, "+").replace(/_/g, "/"))));
@@ -374,6 +383,7 @@ function checkImport() {
     (data.bags || []).forEach(b => { if (!allBags().includes(b)) P.bags.push(b); });
     Object.entries(data.bag || {}).forEach(([k, b]) => { if (!P.bag[k]) P.bag[k] = b; });
     Object.entries(data.group || {}).forEach(([k, g]) => { if (!P.group[k]) P.group[k] = g; });
+    Object.entries(data.name || {}).forEach(([k, n]) => { if (!P.name[k]) P.name[k] = n; });
     (data.hide || []).forEach(h => { if (!P.hide.includes(h)) P.hide.push(h); });
     const names = packItems().map(i => i.t.replace(/\s/g, ""));
     (data.custom || []).forEach((c, n) => {
