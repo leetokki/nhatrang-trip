@@ -87,10 +87,15 @@ function renderHome() {
    2) TIMETABLE
    ========================================================== */
 // 여행 기간 중이면 오늘 날짜를 기본으로 (베트남 시간 기준)
+// 오늘 날짜(베트남 시간)에 맞는 날을 고름. 여행 전이면 첫날(12.24), 여행 뒤면 마지막 날
 function defaultDay() {
   const vn = new Date(Date.now() + (7 * 60 + new Date().getTimezoneOffset()) * 60000);
   const today = String(vn.getMonth() + 1).padStart(2, "0") + "." + String(vn.getDate()).padStart(2, "0");
-  return (DAYS.find(d => d.date === today) || DAYS[0]).id;
+  const hit = DAYS.find(d => d.date === today);
+  if (hit) return hit.id;
+  const tripMonth = Number(DAYS[0].date.slice(0, 2));
+  const afterTrip = vn.getMonth() + 1 === tripMonth && today > DAYS[DAYS.length - 1].date;
+  return (afterTrip ? DAYS[DAYS.length - 1] : DAYS[0]).id;
 }
 
 function renderTimetable() {
@@ -447,7 +452,10 @@ function go(tab) {
   $("#app").classList.toggle("on-home", tab === "home");
   RENDER[tab]();
 }
-document.querySelectorAll("#tabbar button").forEach(b => b.addEventListener("click", () => go(b.dataset.tab)));
+document.querySelectorAll("#tabbar button").forEach(b => b.addEventListener("click", () => {
+  if (b.dataset.tab === "timetable") state.day = defaultDay();   // 아래 메뉴로 일정을 열면 오늘 날짜 일정
+  go(b.dataset.tab);
+}));
 
 /* ---------- 시작 ---------- */
 go(location.hash.includes("import=") ? "packing" : "home");

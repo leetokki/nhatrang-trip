@@ -20,7 +20,7 @@ const CONFIG = {
 const DAYS = [
   {
     id: "d1", date: "12.24", dow: "THU",
-    title: "나트랑 출발", sub: "인천공항 만나기 · 비행기 ZE563 21:55",
+    title: "나트랑 출발", sub: "인천공항 만나기 · 비행기 21:55",
     items: [
       { t: "19:00", title: "인천공항 만나기", note: "출국장 체크인 카운터 앞", kind: "move" },
       { t: "19:15", title: "탑승수속 · 수하물 · 출국심사", kind: "move" },
@@ -32,7 +32,7 @@ const DAYS = [
   },
   {
     id: "d2", date: "12.25", dow: "FRI",
-    title: "나트랑 시내 관광", sub: "포나가르 사원 · 대성당 · 씀모이가든 · 크리스마스 뷔페",
+    title: "나트랑 시내 관광", sub: "포나가르 사원 · 나트랑 대성당",
     items: [
       { t: "01:10", title: "깜란 공항 도착 · 입국", kind: "fly" },
       { t: "02:00", title: "Sata 호텔로 이동", note: "마이리얼트립 16인승 밴", kind: "move" },
@@ -50,7 +50,7 @@ const DAYS = [
   },
   {
     id: "d3", date: "12.26", dow: "SAT",
-    title: "빈원더스", sub: "케이블카 · 아쿠아리움 · 동물원 · 탄쓰엉 2호점",
+    title: "빈원더스", sub: "케이블카 · 아쿠아리움 · 동물원",
     items: [
       { t: "08:00", title: "리조트 조식", note: "08:00 ~ 09:00", kind: "meal" },
       { t: "09:00", title: "케이블카 승강장으로 이동", note: "빈원더스 연계 16인승 밴 · 약 50분", kind: "move" },
@@ -67,7 +67,7 @@ const DAYS = [
   },
   {
     id: "d4", date: "12.27", dow: "SUN",
-    title: "휴식 · 쇼핑 · 마사지", sub: "롯데마트 · 담시장 · 아트 스파 · 쿠우쿠우 · 야시장",
+    title: "휴식 · 쇼핑 · 마사지", sub: "담시장 · 아트 스파 · 야시장",
     items: [
       { t: "08:00", title: "리조트 조식", note: "08:00 ~ 09:00", kind: "meal" },
       { t: "09:30", title: "리조트 휴식 · 산책", note: "10:45 해변 산책 · 11:10 샤워", kind: "rest" },
