@@ -111,7 +111,7 @@ const DAYS = [
 const PLACES = [
   { cat: "식당", name: "씀모이가든", vn: "Xóm Mới Garden", day: "12.25 점심", note: "반쎄오 · 분짜 · 넴느엉",
     addr: "144 Võ Trứ, Nha Trang, Khánh Hòa" },
-  { cat: "식당", name: "크리스마스 디너 뷔페", vn: "Mövenpick Resort Cam Ranh", day: "12.25 저녁", note: "리조트 안" },
+  { cat: "식당", name: "크리스마스 디너 뷔페", vn: "Mövenpick Resort Cam Ranh", day: "12.25 저녁", note: "뷔페 음식" },
   { cat: "식당", name: "원더스 피스트", vn: "VinWonders Nha Trang", day: "12.26 점심", note: "베트남식 덮밥 · 해산물 볶음면" },
   { cat: "식당", name: "탄쓰엉 2호점", vn: "Hải sản Thanh Sương 2", day: "12.26 저녁", note: "게 · 새우 마늘버터구이 · 소라 파기름구이",
     addr: "9A Trần Phú, Nha Trang, Khánh Hòa" },
