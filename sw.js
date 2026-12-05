@@ -3,7 +3,7 @@
    한 번 열어두면 해외에서 인터넷이 끊겨도 앱이 열립니다.
    ★ 파일을 수정해서 다시 배포할 때는 아래 VERSION 숫자를 올려주세요.
    ========================================================== */
-const VERSION = "v6";
+const VERSION = "v7";
 const CACHE = "nhatrang-" + VERSION;
 const FONT_CACHE = "nhatrang-fonts";   // 글씨체는 버전과 상관없이 계속 보관
 const FILES = [

@@ -96,8 +96,8 @@ const DAYS = [
       { t: "16:00", title: "공항으로 출발", note: "공항 드롭 확인 중", kind: "move", tbd: true },
       { t: "18:00", title: "깜란 공항 도착 · 수속", kind: "move" },
       { t: "19:00", title: "공항 저녁", kind: "meal", tbd: true },
-      { t: "21:40", title: "BX104 출발", note: "영준 · 은주", kind: "fly" },
-      { t: "22:45", title: "VJ834 출발", note: "나머지 6명", kind: "fly" },
+      { t: "21:40", title: "비행기 BX104 출발", note: "영준 · 은주", kind: "fly" },
+      { t: "22:45", title: "비행기 VJ834 출발", note: "나머지 6명", kind: "fly" },
       { t: "다음날 05:05", title: "인천 도착 · BX104", note: "영준 · 은주", kind: "fly" },
       { t: "다음날 05:35", title: "인천 도착 · VJ834", note: "나머지 6명", kind: "fly" }
     ]
@@ -109,15 +109,15 @@ const DAYS = [
    vn: 베트남어·영문 이름 (기사님 화면에 크게 나옴)
    addr: 베트남어 주소 (있으면 기사님 화면에 크게 나옴) */
 const PLACES = [
-  { cat: "식당", name: "씀모이가든", vn: "Xóm Mới Garden", day: "12.25 점심", note: "나트랑 시내",
+  { cat: "식당", name: "씀모이가든", vn: "Xóm Mới Garden", day: "12.25 점심", note: "반쎄오 · 분짜 · 넴느엉",
     addr: "144 Võ Trứ, Nha Trang, Khánh Hòa" },
   { cat: "식당", name: "크리스마스 디너 뷔페", vn: "Mövenpick Resort Cam Ranh", day: "12.25 저녁", note: "리조트 안" },
-  { cat: "식당", name: "원더스 피스트", vn: "VinWonders Nha Trang", day: "12.26 점심", note: "빈원더스 안" },
-  { cat: "식당", name: "탄쓰엉 2호점", vn: "Hải sản Thanh Sương 2", day: "12.26 저녁", note: "해산물 · 케이블카 승강장에서 도보",
+  { cat: "식당", name: "원더스 피스트", vn: "VinWonders Nha Trang", day: "12.26 점심", note: "베트남식 덮밥 · 해산물 볶음면" },
+  { cat: "식당", name: "탄쓰엉 2호점", vn: "Hải sản Thanh Sương 2", day: "12.26 저녁", note: "게 · 새우 마늘버터구이 · 소라 파기름구이",
     addr: "9A Trần Phú, Nha Trang, Khánh Hòa" },
-  { cat: "식당", name: "퍼틴 쌀국수", vn: "Phở Thìn Hà Nội", day: "12.27 점심", note: "Gold Coast Mall 1층",
+  { cat: "식당", name: "퍼틴 쌀국수", vn: "Phở Thìn Hà Nội", day: "12.27 점심", note: "곱창 쌀국수 · 우대갈비 쌀국수 · 반쎄오",
     addr: "Gold Coast Mall, 10 Đường 02 Lý Tự Trọng, Nha Trang, Khánh Hòa" },
-  { cat: "식당", name: "쿠우쿠우 나트랑점", vn: "Gold Coast Mall", day: "12.27 저녁", note: "",
+  { cat: "식당", name: "쿠우쿠우 나트랑점", vn: "Gold Coast Mall", day: "12.27 저녁", note: "머드크랩 · 자이언트 새우 무제한 뷔페",
     addr: "01 Đ. Trần Hưng Đạo, Nha Trang, Khánh Hòa" },
 
   { cat: "관광", name: "포나가르 사원", vn: "Tháp Bà Ponagar", day: "12.25 오전", note: "어깨 · 무릎 가리는 옷" },

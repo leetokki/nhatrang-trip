@@ -194,7 +194,7 @@ function renderExpenses() {
     <h2 class="page-title">EXPENSES</h2>
     <div class="card ex-card">
       <div class="ex-sum">
-        <div><div class="lbl">세 가족 합계 · 8명</div><div style="margin-top:2px"><span class="num" style="font-size:34px">${won(total)}</span><span style="font-size:13px;margin-left:3px">원</span></div></div>
+        <div><div class="lbl">합계</div><div style="margin-top:2px"><span class="num" style="font-size:34px">${won(total)}</span><span style="font-size:13px;margin-left:3px">원</span></div></div>
         <div style="text-align:right;padding-bottom:6px"><div class="lbl">숙박 · 항공 제외</div><span class="num" style="font-size:19px">${won(extra)}</span><span class="won">원</span></div>
       </div>
       <div class="scroll">
