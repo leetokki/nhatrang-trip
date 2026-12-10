@@ -118,7 +118,7 @@ function renderTimetable() {
             <div class="tt-time ${it.t.length > 5 ? "small" : ""}">${esc(it.t)}</div>
             <div class="tt-dot"><i class="k-${it.kind || "rest"}"></i></div>
             <div>
-              <div class="tt-title">${esc(it.title)}${it.tbd ? '<span class="tag-tbd">미정</span>' : ""}</div>
+              <div class="tt-title">${esc(it.title)}${it.tbd ? '<span class="tag-tbd">미정</span>' : ""}${it.booked ? '<span class="tag-booked">예약</span>' : ""}</div>
               ${it.note ? `<div class="tt-note">${esc(it.note)}</div>` : ""}
             </div>
           </div>`).join("")}

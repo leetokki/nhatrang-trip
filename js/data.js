@@ -15,6 +15,7 @@ const CONFIG = {
 
 /* ---------- 2) 일정 (TIMETABLE) ----------
    kind: meal 식사 / see 관광 / move 이동 / rest 휴식 / fly 비행
+   booked: true 이면 "예약" 표시 (예약을 마친 일정)
    tbd: true 이면 "미정" 표시
    note: 회색 설명 한 줄 (없으면 생략) */
 const DAYS = [
@@ -45,7 +46,7 @@ const DAYS = [
       { t: "13:30", title: "65번 과일가게", note: "약 10분", kind: "see" },
       { t: "14:00", title: "리조트로 이동", note: "대절 밴 · 약 1시간", kind: "move" },
       { t: "15:00", title: "모벤픽 체크인", note: "풀빌라", kind: "rest" },
-      { t: "18:30", title: "크리스마스 뷔페", note: "리조트 안", kind: "meal" }
+      { t: "18:30", title: "크리스마스 뷔페", note: "리조트 안", kind: "meal", booked: true }
     ]
   },
   {
