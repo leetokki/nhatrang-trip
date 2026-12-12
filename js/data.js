@@ -85,16 +85,15 @@ const DAYS = [
   },
   {
     id: "d5", date: "12.28", dow: "MON",
-    title: "판랑 투어와 귀국", sub: "사막 · 양떼목장 · 밤 비행기",
+    title: "리조트 휴식과 귀국", sub: "레이트 체크아웃 · 밤 비행기",
     items: [
       { t: "08:00", title: "리조트 조식", note: "08:00 ~ 09:00", kind: "meal" },
-      { t: "09:30", title: "리조트 휴식 · 산책", note: "11:00 마무리 · 샤워", kind: "rest" },
-      { t: "11:30", title: "짐 정리", kind: "rest" },
-      { t: "12:00", title: "체크아웃 · 짐 보관", kind: "rest" },
-      { t: "12:30", title: "판랑 투어 출발", note: "이동 약 1.5시간", kind: "move", tbd: true },
-      { t: "14:00", title: "양떼목장", kind: "see" },
-      { t: "14:30", title: "사막 지프 · 모래썰매", kind: "see" },
-      { t: "16:00", title: "공항으로 출발", note: "공항 드롭 확인 중", kind: "move", tbd: true },
+      { t: "09:30", title: "리조트 휴식 · 산책", note: "수영 · 액티비티", kind: "rest" },
+      { t: "12:00", title: "점심", note: "리조트 안", kind: "meal", tbd: true },
+      { t: "13:00", title: "짐 정리 · 샤워", kind: "rest" },
+      { t: "14:00", title: "레이트 체크아웃 · 짐 보관", kind: "rest" },
+      { t: "14:30", title: "리조트에서 놀기", note: "수영장 · 해변", kind: "see" },
+      { t: "17:30", title: "공항으로 출발", note: "약 10분", kind: "move", tbd: true },
       { t: "18:00", title: "깜란 공항 도착 · 수속", kind: "move" },
       { t: "19:00", title: "공항 저녁", kind: "meal", tbd: true },
       { t: "21:40", title: "비행기 BX104 출발", note: "영준 · 은주", kind: "fly" },
@@ -126,7 +125,6 @@ const PLACES = [
   { cat: "관광", name: "빈원더스", vn: "VinWonders Nha Trang", day: "12.26 종일", note: "케이블카로 입장 · 아쿠아리움 · 동물원" },
   { cat: "관광", name: "아트 스파", vn: "Art Spa", day: "12.27 16:00", note: "Gold Coast Mall 5층 · 8명 예약",
     addr: "Gold Coast Mall, 01 Trần Hưng Đạo, Nha Trang, Khánh Hòa" },
-  { cat: "관광", name: "판랑 사막 · 양떼목장", vn: "Phan Rang", day: "12.28 오후", note: "투어 패키지 미정" },
 
   { cat: "쇼핑", name: "65번 과일가게", vn: "65 Đ. Võ Trứ", day: "12.25 오후", note: "씀모이가든 근처 · 약 10분",
     addr: "65 Đ. Võ Trứ, Nha Trang, Khánh Hòa" },
@@ -167,7 +165,7 @@ const COSTS = [
   { cat: "기타", t: "eSIM", s: "8명", amount: 75000 }
 ];
 /* 금액이 아직 없는 항목 (정해지면 위 COSTS 로 옮기기) */
-const COSTS_LATER = ["판랑 투어", "리조트 → 공항 이동", "공항 저녁 (12.24 · 12.28)", "12.27 카페"];
+const COSTS_LATER = ["리조트 → 공항 이동", "공항 저녁 (12.24 · 12.28)", "12.27 카페"];
 /* 기본 환율: 1,000동 = 53원 (앱에서 각자 바꿀 수 있음) */
 const DEFAULT_RATE = 53;
 
