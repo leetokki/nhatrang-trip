@@ -214,3 +214,24 @@ const GROUP_HINTS = {
   "음식": ["라면", "컵라면", "간식", "과자", "김", "햇반", "반찬", "커피", "차", "음료", "고추장", "김치", "분유", "이유식"],
   "잡화": ["약", "선크림", "선글라스", "우산", "우비", "튜브", "칫솔", "치약", "화장품", "물티슈", "휴지", "파우치", "빗", "수건", "유모차", "아기띠", "인형"]
 };
+
+/* ---------- 6) 준비물 공지 (NOTICES) ----------
+   준비물 화면 왼쪽 위 "공지" 버튼을 누르면 보이는 안내.
+   rows: [이름, 내용]  ·  link: 누르면 열리는 주소  ·  copy: true 면 "복사" 버튼 */
+const NOTICES = [
+  {
+    title: "입국신고서 작성하기",
+    rows: [
+      { k: "작성 시기", v: "출국 72시간(3일) 전부터 · 12/22쯤부터 가능" },
+      { k: "공식 사이트", v: "prearrival.immigration.gov.vn", link: "https://prearrival.immigration.gov.vn" },
+      { k: "Sata 호텔 (12/25 첫날)", v: "24E Nguyen Thien Thuat street, Tan Lap Ward, Nha Trang, Khanh Hoa, Vietnam", copy: true },
+      { k: "모벤픽 (12/25 ~ 12/28)", v: "Plot D 12 Abc, Cam Hai Dong, Cam Ranh 57615, Vietnam", copy: true }
+    ],
+    tips: [
+      "무료예요. 돈을 받는 대행 사이트는 쓰지 마세요.",
+      "대표 1명이 '승객 추가'로 가족을 한 번에 등록할 수 있어요.",
+      "제출하면 나오는 QR코드를 캡처해 두세요."
+    ]
+  }
+];
+

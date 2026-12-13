@@ -227,6 +227,16 @@ main { position: absolute; inset: 0; }
 /* ---------- PACKING ---------- */
 .icon-btn { position: absolute; width: 44px; height: 44px; padding: 0; border: none; background: none; display: flex; align-items: center; justify-content: center; cursor: pointer; color: rgba(255,255,255,.9); }
 .pk-share { right: 14px; top: 94px; z-index: 2; }
+/* 공지 버튼: 왼쪽 위, "목록 보내기" 버튼과 마주 보는 자리 */
+.pk-notice {
+  position: absolute; left: 16px; top: 100px; z-index: 2; height: 32px; padding: 0 12px 0 10px;
+  display: flex; align-items: center; gap: 5px; cursor: pointer;
+  border: 1px solid rgba(231,207,160,.6); border-radius: 16px; background: rgba(255,255,255,.14);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  color: #fff; font-family: inherit; font-size: 12.5px; letter-spacing: .5px;
+}
+.pk-notice::before { content: ""; position: absolute; inset: -6px -4px; }   /* 누르는 영역을 44px 로 */
+.pk-notice svg { color: #E7CFA0; }
 .pk-prog { position: absolute; left: 40px; right: 40px; top: 154px; color: #fff; text-align: center; font-size: 12px; }
 .pk-prog .num { font-size: 26px; }
 .pk-bar { height: 3px; border-radius: 2px; background: rgba(255,255,255,.25); margin-top: 10px; overflow: hidden; }
@@ -303,3 +313,34 @@ main { position: absolute; inset: 0; }
   opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s;
 }
 #toast.show { opacity: 1; transform: translateX(-50%); }
+
+/* ---------- 공지 팝업 ---------- */
+#notice-dim { position: absolute; inset: 0; z-index: 30; background: rgba(5,20,24,.5); opacity: 0; pointer-events: none; transition: opacity .25s; }
+#notice-dim.show { opacity: 1; pointer-events: auto; }
+#notice {
+  position: absolute; left: 20px; right: 20px; top: 50%; z-index: 31; max-height: 76%; display: flex; flex-direction: column;
+  padding: 18px 20px 6px; border-radius: 24px; background: var(--paper); box-shadow: 0 24px 50px rgba(5,25,30,.35);
+  opacity: 0; pointer-events: none; transform: translateY(-46%) scale(.97); transition: opacity .22s, transform .22s;
+}
+#notice.show { opacity: 1; pointer-events: auto; transform: translateY(-50%); }
+.nt-top { display: flex; justify-content: space-between; align-items: center; }
+.nt-top span { font-family: var(--jost); font-weight: 300; font-size: 13px; letter-spacing: 6px; }
+.nt-x { width: 44px; height: 44px; margin-right: -12px; border: none; background: none; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.nt-scroll { overflow-y: auto; scrollbar-width: none; padding-bottom: 14px; }
+.nt-scroll::-webkit-scrollbar { display: none; }
+.nt-item h3 { display: flex; align-items: center; gap: 10px; margin: 6px 0 10px; font-size: 16px; font-weight: 500; letter-spacing: -0.2px; }
+.nt-item h3 b {
+  width: 24px; height: 24px; flex: none; border-radius: 50%; background: #10302F; color: #E7CFA0;
+  display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 15px; font-weight: 500;
+}
+.nt-row { display: grid; grid-template-columns: 1fr auto; column-gap: 10px; padding: 11px 0; border-top: 1px solid var(--line); }
+.nt-k { grid-column: 1 / -1; font-size: 12px; color: var(--brass-ink); }
+.nt-v { margin-top: 3px; font-size: 14px; line-height: 1.45; word-break: break-word; }
+.nt-v a { color: #2F7480; text-decoration: underline; text-underline-offset: 2px; }
+.nt-copy {
+  align-self: center; min-width: 52px; height: 32px; padding: 0 10px; border: 1px solid rgba(16,48,47,.2); border-radius: 16px;
+  background: none; font-family: inherit; font-size: 12px; color: #10302F; cursor: pointer; position: relative;
+}
+.nt-copy::before { content: ""; position: absolute; inset: -6px; }
+.nt-tips { margin: 4px 0 0; padding: 12px 14px 12px 28px; border-radius: 14px; background: rgba(176,141,87,.1); font-size: 12.5px; line-height: 1.6; color: #3d4f4f; }
+

@@ -54,6 +54,7 @@ const ICON = {
   check: '<svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="#E7CFA0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.2l2.4 2.4 4.6-5"/></svg>',
   plus: '<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#E7CFA0" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg>',
   share: '<svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 10V2M5 5l3-3 3 3M3 9v4h10V9"/></svg>',
+  bell: '<svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11V7.5a4 4 0 0 1 8 0V11l1.2 1.5H2.8zM6.5 14a1.6 1.6 0 0 0 3 0"/></svg>',
   arrow: '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#E7CFA0" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8h12M10 4l4 4-4 4"/></svg>'
 };
 
@@ -263,6 +264,7 @@ function renderPacking() {
   $("#view-packing").innerHTML = `
     <h2 class="page-title">PACKING</h2>
     <button type="button" class="icon-btn pk-share" aria-label="목록 보내기">${ICON.share}</button>
+    ${NOTICES.length ? `<button type="button" class="pk-notice" aria-label="공지 보기">${ICON.bell}<span>공지</span></button>` : ""}
     <div class="pk-prog">
       <div><span class="num" id="pkDone">${done}</span> / <span id="pkAll">${items.length}</span> 챙겼어요</div>
       <div class="pk-bar"><i id="pkBar" style="width:${items.length ? done / items.length * 100 : 0}%"></i></div>
@@ -285,6 +287,8 @@ function renderPacking() {
     <button type="button" class="fab" aria-label="준비물 추가">${ICON.plus}</button>`;
 
   const v = $("#view-packing");
+  const nb = $(".pk-notice", v);
+  if (nb) nb.addEventListener("click", openNotice);
   v.querySelectorAll(".pk-row").forEach(row => {
     const id = row.dataset.id;
     $(".pk-check", row).addEventListener("click", () => toggleCheck(row, id));
@@ -435,6 +439,46 @@ function openSheet(html) {
 }
 function closeSheet() { $("#sheet-dim").classList.remove("show"); $("#sheet").classList.remove("show"); }
 $("#sheet-dim").addEventListener("click", closeSheet);
+
+/* ---------- 공지 팝업 (준비물 화면) ---------- */
+function openNotice() {
+  const box = $("#notice");
+  box.innerHTML = `
+    <div class="nt-top"><span>NOTICE</span><button type="button" class="nt-x" aria-label="닫기">${ICON.x}</button></div>
+    <div class="nt-scroll">
+      ${NOTICES.map((n, i) => `
+        <section class="nt-item">
+          <h3><b>${i + 1}</b>${esc(n.title)}</h3>
+          ${n.rows.map(r => `
+            <div class="nt-row">
+              <div class="nt-k">${esc(r.k)}</div>
+              <div class="nt-v">${r.link ? `<a href="${esc(r.link)}" target="_blank" rel="noopener">${esc(r.v)}</a>` : esc(r.v)}</div>
+              ${r.copy ? `<button type="button" class="nt-copy" data-copy="${esc(r.v)}">복사</button>` : ""}
+            </div>`).join("")}
+          ${n.tips && n.tips.length ? `<ul class="nt-tips">${n.tips.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
+        </section>`).join("")}
+    </div>`;
+  $(".nt-x", box).addEventListener("click", closeNotice);
+  box.querySelectorAll(".nt-copy").forEach(b => b.addEventListener("click", () => copyText(b.dataset.copy)));
+  $("#notice-dim").classList.add("show"); box.classList.add("show");
+}
+function closeNotice() { $("#notice-dim").classList.remove("show"); $("#notice").classList.remove("show"); }
+$("#notice-dim").addEventListener("click", closeNotice);
+
+// 글자 복사 (오래된 휴대폰도 되도록 예비 방법 포함)
+function copyText(text) {
+  const done = () => toast("복사했어요");
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(done, () => fallback());
+  } else fallback();
+  function fallback() {
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); done(); } catch (e) { toast("길게 눌러 복사해 주세요"); }
+    ta.remove();
+  }
+}
 
 let toastTimer;
 function toast(msg) {
