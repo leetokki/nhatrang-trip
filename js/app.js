@@ -63,6 +63,7 @@ const ICON = {
    ========================================================== */
 function renderHome() {
   $("#view-home").innerHTML = `
+    ${NOTICES.length ? `<button type="button" class="notice-btn" aria-label="공지 보기">${ICON.bell}<span>공지</span></button>` : ""}
     <div class="home-head">
       <div class="home-date">${esc(CONFIG.dateLabel)}</div>
       <h1 class="home-title">${esc(CONFIG.title)}</h1>
@@ -79,6 +80,8 @@ function renderHome() {
           </button>`).join("")}
       </div>
     </div>`;
+  const nb = $("#view-home .notice-btn");
+  if (nb) nb.addEventListener("click", openNotice);
   // 날짜를 누르면 그날 TIMETABLE 로 이동
   $("#view-home").querySelectorAll(".day-row").forEach(b =>
     b.addEventListener("click", () => { state.day = b.dataset.day; go("timetable"); }));
@@ -264,7 +267,6 @@ function renderPacking() {
   $("#view-packing").innerHTML = `
     <h2 class="page-title">PACKING</h2>
     <button type="button" class="icon-btn pk-share" aria-label="목록 보내기">${ICON.share}</button>
-    ${NOTICES.length ? `<button type="button" class="pk-notice" aria-label="공지 보기">${ICON.bell}<span>공지</span></button>` : ""}
     <div class="pk-prog">
       <div><span class="num" id="pkDone">${done}</span> / <span id="pkAll">${items.length}</span> 챙겼어요</div>
       <div class="pk-bar"><i id="pkBar" style="width:${items.length ? done / items.length * 100 : 0}%"></i></div>
@@ -287,8 +289,6 @@ function renderPacking() {
     <button type="button" class="fab" aria-label="준비물 추가">${ICON.plus}</button>`;
 
   const v = $("#view-packing");
-  const nb = $(".pk-notice", v);
-  if (nb) nb.addEventListener("click", openNotice);
   v.querySelectorAll(".pk-row").forEach(row => {
     const id = row.dataset.id;
     $(".pk-check", row).addEventListener("click", () => toggleCheck(row, id));
@@ -440,7 +440,7 @@ function openSheet(html) {
 function closeSheet() { $("#sheet-dim").classList.remove("show"); $("#sheet").classList.remove("show"); }
 $("#sheet-dim").addEventListener("click", closeSheet);
 
-/* ---------- 공지 팝업 (준비물 화면) ---------- */
+/* ---------- 공지 팝업 (홈 화면 왼쪽 위 "공지" 버튼) ---------- */
 function openNotice() {
   const box = $("#notice");
   box.innerHTML = `
