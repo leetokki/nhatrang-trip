@@ -344,3 +344,4 @@ main { position: absolute; inset: 0; }
 .nt-copy::before { content: ""; position: absolute; inset: -6px; }
 .nt-tips { margin: 4px 0 0; padding: 12px 14px 12px 28px; border-radius: 14px; background: rgba(176,141,87,.1); font-size: 12.5px; line-height: 1.6; color: #3d4f4f; }
 
+.nt-item + .nt-item { margin-top: 22px; }

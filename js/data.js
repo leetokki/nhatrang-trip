@@ -78,7 +78,7 @@ const DAYS = [
       { t: "14:00", title: "담시장", note: "롯데마트에서 도보", kind: "see" },
       { t: "15:00", title: "카페", note: "담시장 근처", kind: "meal", tbd: true },
       { t: "16:00", title: "마사지 · 아트 스파", note: "Gold Coast Mall 5층", kind: "see" },
-      { t: "18:30", title: "저녁 · 쿠우쿠우", note: "같은 건물 · 2시간", kind: "meal" },
+      { t: "18:30", title: "저녁 · 쿠우쿠우", note: "같은 건물 · 2시간", kind: "meal", booked: true },
       { t: "20:30", title: "야시장", note: "약 1시간", kind: "see" },
       { t: "21:30", title: "리조트 복귀", note: "그랩 2대 · 22:10쯤 도착", kind: "move" }
     ]
@@ -231,6 +231,13 @@ const NOTICES = [
       "무료예요. 돈을 받는 대행 사이트는 쓰지 마세요.",
       "대표 1명이 '승객 추가'로 가족을 한 번에 등록할 수 있어요.",
       "제출하면 나오는 QR코드를 캡처해 두세요."
+    ]
+  },
+  {
+    title: "예약 현황",
+    rows: [
+      { k: "12/25 18:30 · 모벤픽 리조트", v: "크리스마스 뷔페 — 선입금 (결제 완료)" },
+      { k: "12/27 18:30 · Gold Coast Mall", v: "쿠우쿠우 — 후입금 (현장 결제)" }
     ]
   }
 ];
