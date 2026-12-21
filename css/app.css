@@ -345,3 +345,13 @@ main { position: absolute; inset: 0; }
 .nt-tips { margin: 4px 0 0; padding: 12px 14px 12px 28px; border-radius: 14px; background: rgba(176,141,87,.1); font-size: 12.5px; line-height: 1.6; color: #3d4f4f; }
 
 .nt-item + .nt-item { margin-top: 22px; }
+/* 공지 안 "작성 순서" (번호 목록) */
+.nt-sub { margin: 16px 0 4px; font-size: 13px; font-weight: 500; color: #10302F; }
+.nt-steps { margin: 0 0 10px; padding: 0; list-style: none; counter-reset: st; }
+.nt-steps li { counter-increment: st; display: grid; grid-template-columns: 22px 1fr auto; column-gap: 10px; align-items: center; padding: 9px 0; border-top: 1px solid var(--line); }
+.nt-steps li::before {
+  content: counter(st); width: 20px; height: 20px; border-radius: 50%; border: 1px solid #B08D57; color: #8A6B3D;
+  display: flex; align-items: center; justify-content: center; font-family: var(--serif); font-size: 13px; font-weight: 500;
+}
+.nt-steps .nt-v { margin-top: 1px; font-size: 13.5px; }
+

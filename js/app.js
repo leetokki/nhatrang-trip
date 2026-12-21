@@ -455,6 +455,13 @@ function openNotice() {
               <div class="nt-v">${r.link ? `<a href="${esc(r.link)}" target="_blank" rel="noopener">${esc(r.v)}</a>` : esc(r.v)}</div>
               ${r.copy ? `<button type="button" class="nt-copy" data-copy="${esc(r.v)}">복사</button>` : ""}
             </div>`).join("")}
+          ${n.steps && n.steps.length ? `
+            <div class="nt-sub">작성 순서</div>
+            <ol class="nt-steps">${n.steps.map(st => `
+              <li>
+                <div class="nt-step-body"><div class="nt-k">${esc(st.k)}</div><div class="nt-v">${esc(st.v)}</div></div>
+                ${st.copy ? `<button type="button" class="nt-copy" data-copy="${esc(st.copy)}">복사</button>` : ""}
+              </li>`).join("")}</ol>` : ""}
           ${n.tips && n.tips.length ? `<ul class="nt-tips">${n.tips.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
         </section>`).join("")}
     </div>`;

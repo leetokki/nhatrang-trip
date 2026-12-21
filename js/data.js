@@ -229,6 +229,17 @@ const NOTICES = [
       { k: "Sata 호텔 (12/25 첫날)", v: "24E Nguyen Thien Thuat street, Tan Lap Ward, Nha Trang, Khanh Hoa, Vietnam", copy: true },
       { k: "모벤픽 (12/25 ~ 12/28)", v: "Plot D 12 Abc, Cam Hai Dong, Cam Ranh 57615, Vietnam", copy: true }
     ],
+    steps: [
+      { k: "여권 유형", v: "P - Popular Passport (일반 여권)" },
+      { k: "비자 정보", v: "\"저는 이 정보를 읽고 이해했습니다.\" 에 V 체크" },
+      { k: "비자 종류", v: "단방향 면제" },
+      { k: "항공편 코드", v: "ZE563 (가는 비행기)", copy: "ZE563" },
+      { k: "호텔 - 주", v: "Khanh Hoa Province" },
+      { k: "호텔 - 구역", v: "Nha Trang Ward" },
+      { k: "호텔 - 주소", v: "Other 고르고 모벤픽 주소 입력", copy: "Plot D 12 Abc, Cam Hai Dong, Cam Ranh 57615, Vietnam" },
+      { k: "메일 인증", v: "메일로 온 인증번호 입력" },
+      { k: "마지막", v: "나온 QR코드 캡처" }
+    ],
     tips: [
       "무료예요. 돈을 받는 대행 사이트는 쓰지 마세요.",
       "대표 1명이 '승객 추가'로 가족을 한 번에 등록할 수 있어요.",
