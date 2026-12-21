@@ -449,25 +449,48 @@ function openNotice() {
       ${NOTICES.map((n, i) => `
         <section class="nt-item">
           <h3><b>${i + 1}</b>${esc(n.title)}</h3>
-          ${n.rows.map(r => `
-            <div class="nt-row">
-              <div class="nt-k">${esc(r.k)}</div>
-              <div class="nt-v">${r.link ? `<a href="${esc(r.link)}" target="_blank" rel="noopener">${esc(r.v)}</a>` : esc(r.v)}</div>
-              ${r.copy ? `<button type="button" class="nt-copy" data-copy="${esc(r.v)}">복사</button>` : ""}
-            </div>`).join("")}
+          ${noticeRows(n.rows)}
           ${n.steps && n.steps.length ? `
-            <div class="nt-sub">작성 순서</div>
+            <div class="nt-sub">헷갈릴만한 내용</div>
             <ol class="nt-steps">${n.steps.map(st => `
               <li>
                 <div class="nt-step-body"><div class="nt-k">${esc(st.k)}</div><div class="nt-v">${esc(st.v)}</div></div>
                 ${st.copy ? `<button type="button" class="nt-copy" data-copy="${esc(st.copy)}">복사</button>` : ""}
               </li>`).join("")}</ol>` : ""}
+          ${noticeRows(n.rowsAfter)}
           ${n.tips && n.tips.length ? `<ul class="nt-tips">${n.tips.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
         </section>`).join("")}
     </div>`;
   $(".nt-x", box).addEventListener("click", closeNotice);
   box.querySelectorAll(".nt-copy").forEach(b => b.addEventListener("click", () => copyText(b.dataset.copy)));
   $("#notice-dim").classList.add("show"); box.classList.add("show");
+}
+// 공지의 [이름 / 내용] 줄들
+function noticeRows(rows) {
+  return (rows || []).map(r => {
+    const copyText = r.copy === true ? r.v : r.copy;
+    return `
+      <div class="nt-row">
+        <div class="nt-k">${esc(r.k)}</div>
+        <div class="nt-v">${r.link ? `<a href="${esc(externalUrl(r.link))}" target="_blank" rel="noopener">${esc(r.v)}</a>` : esc(r.v)}</div>
+        ${copyText ? `<button type="button" class="nt-copy" data-copy="${esc(copyText)}">복사</button>` : ""}
+      </div>`;
+  }).join("");
+}
+
+// 링크를 앱 안이 아니라 휴대폰 기본 브라우저로 열기
+//  - 아이폰(iOS 17 이상): x-safari-https:// 주소는 Safari 앱으로 열림
+//  - 안드로이드: intent 주소는 기본 브라우저(크롬 · 삼성 인터넷 등)로 열림
+//  - 그 밖에는 원래 주소 그대로
+function externalUrl(url) {
+  const ua = navigator.userAgent;
+  const ios = ua.match(/(?:iPhone|iPad|iPod).*? OS (\d+)_/);
+  if (ios) return Number(ios[1]) >= 17 ? url.replace(/^https:\/\//, "x-safari-https://") : url;
+  if (/Android/.test(ua)) {
+    const u = new URL(url);
+    return `intent://${u.host}${u.pathname}${u.search}#Intent;scheme=https;action=android.intent.action.VIEW;S.browser_fallback_url=${encodeURIComponent(url)};end`;
+  }
+  return url;
 }
 function closeNotice() { $("#notice-dim").classList.remove("show"); $("#notice").classList.remove("show"); }
 $("#notice-dim").addEventListener("click", closeNotice);

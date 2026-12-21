@@ -219,15 +219,14 @@ const GROUP_HINTS = {
 
 /* ---------- 6) 준비물 공지 (NOTICES) ----------
    홈 화면 왼쪽 위 "공지" 버튼을 누르면 보이는 안내.
-   rows: [이름, 내용]  ·  link: 누르면 열리는 주소  ·  copy: true 면 "복사" 버튼 */
+   rows: 맨 위 안내 · steps: 헷갈릴만한 내용(번호) · rowsAfter: 그 아래 안내
+   link: 누르면 휴대폰 기본 브라우저로 열리는 주소  ·  copy: true(내용) 또는 복사할 글자 */
 const NOTICES = [
   {
     title: "입국신고서 작성하기",
     rows: [
       { k: "작성 시기", v: "출국 72시간(3일) 전부터 · 12/22쯤부터 가능" },
-      { k: "공식 사이트", v: "prearrival.immigration.gov.vn", link: "https://prearrival.immigration.gov.vn" },
-      { k: "Sata 호텔 (12/25 첫날)", v: "24E Nguyen Thien Thuat street, Tan Lap Ward, Nha Trang, Khanh Hoa, Vietnam", copy: true },
-      { k: "모벤픽 (12/25 ~ 12/28)", v: "Plot D 12 Abc, Cam Hai Dong, Cam Ranh 57615, Vietnam", copy: true }
+      { k: "공식 사이트", v: "prearrival.immigration.gov.vn", link: "https://prearrival.immigration.gov.vn", copy: "https://prearrival.immigration.gov.vn" }
     ],
     steps: [
       { k: "여권 유형", v: "P - Popular Passport (일반 여권)" },
@@ -239,6 +238,10 @@ const NOTICES = [
       { k: "호텔 - 주소", v: "Other 고르고 모벤픽 주소 입력", copy: "Plot D 12 Abc, Cam Hai Dong, Cam Ranh 57615, Vietnam" },
       { k: "메일 인증", v: "메일로 온 인증번호 입력" },
       { k: "마지막", v: "나온 QR코드 캡처" }
+    ],
+    rowsAfter: [
+      { k: "Sata 호텔 (12/25 첫날)", v: "24E Nguyen Thien Thuat street, Tan Lap Ward, Nha Trang, Khanh Hoa, Vietnam", copy: true },
+      { k: "모벤픽 (12/25 ~ 12/28)", v: "Plot D 12 Abc, Cam Hai Dong, Cam Ranh 57615, Vietnam", copy: true }
     ],
     tips: [
       "무료예요. 돈을 받는 대행 사이트는 쓰지 마세요.",
